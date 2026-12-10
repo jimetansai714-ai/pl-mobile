@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pyonelay-pos-pwa-v1';
+const CACHE_NAME = 'pyonelay-pos-pwa-v2';
 
 const CORE_ASSETS = [
   './',
@@ -44,6 +44,14 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests; leave Firebase Auth, RTDB, and Google APIs untouched
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/__/')) return;
+  // Bypass Vite dev server source modules so preview edits appear immediately
+  if (
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules/')
+  ) {
+    return;
+  }
 
   // Navigation requests: network-first with cached index fallback
   if (request.mode === 'navigate') {
